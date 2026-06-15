@@ -18,4 +18,13 @@ pub mod anchor_1_dice_game {
         ctx.accounts.create_bet(&ctx.bumps, seed, roll, amount)?;
         ctx.accounts.deposit(amount)
     }
+
+    pub fn refund_bet(ctx: Context<RefundBet>) -> Result<()> {
+        ctx.accounts.refund_bet(&ctx.bumps)
+    }
+
+    pub fn resolve_bet(ctx: Context<ResolveBet>, sig: Vec<u8>) -> Result<()> {
+        ctx.accounts.verify_ed25519_signature(&sig)?;
+        ctx.accounts.resolve_bet(&ctx.bumps, &sig)
+    }
 }

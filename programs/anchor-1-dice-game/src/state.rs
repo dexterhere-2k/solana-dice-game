@@ -15,3 +15,16 @@ pub struct Bet {
     pub roll: u8,
     pub bump: u8,
 }
+
+impl Bet {
+    pub fn to_slice(&self) -> Vec<u8> {
+        let mut slice = Vec::new();
+        slice.extend_from_slice(&self.player.to_bytes());
+        slice.extend_from_slice(&self.seed.to_le_bytes());
+        slice.extend_from_slice(&self.slot.to_le_bytes());
+        slice.extend_from_slice(&self.amount.to_le_bytes());
+        slice.push(self.roll);
+        slice.push(self.bump);
+        slice
+    }
+}
