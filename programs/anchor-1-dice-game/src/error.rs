@@ -38,28 +38,4 @@ pub enum DiceError {
 
     #[msg("Roll value must be between 1 and 100")]
     InvalidRollValue,
-
-    #[msg("Ed25519 instruction header is malformed")]
-    Ed25519Header,
-
-    #[msg("Ed25519 signature does not match")]
-    Ed25519Signature,
-
-    #[msg("Ed25519 signature instruction index must be 0xFFFF")]
-    Ed25519SignatureMustBeOne,
-
-    #[msg("Ed25519 message does not match expected payload")]
-    Ed25519Message,
-
-    #[msg("Ed25519 public key does not match house")]
-    Ed25519Pubkey,
-
-    #[msg("Ed25519 program id missing from instructions sysvar")]
-    Ed25519Program,
-
-    #[msg("Ed25519 instruction must not have accounts")]
-    Ed25519Accounts,
-
-    #[msg("Ed25519 data length is invalid")]
-    Ed25519DataLength,
 }
