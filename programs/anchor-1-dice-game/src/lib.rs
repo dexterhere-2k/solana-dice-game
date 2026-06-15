@@ -1,4 +1,5 @@
 pub mod error;
+pub mod instructions;
 pub mod state;
 
 use anchor_lang::prelude::*;
@@ -9,10 +10,12 @@ declare_id!("GWWbCt4NwKodxf3cBoovo9bjdXNjhMnWifKczX8KbkLJ");
 pub mod anchor_1_dice_game {
     use super::*;
 
-    pub fn initialize(_ctx: Context<Initialize>) -> Result<()> {
-        Ok(())
+    pub fn initialize(ctx: Context<Initialize>, amount: u64) -> Result<()> {
+        ctx.accounts.init(amount)
+    }
+
+    pub fn place_bet(ctx: Context<PlaceBet>, seed:u128, roll: u8, amount: u64) -> Result<()> {
+        ctx.accounts.create_bet(&ctx.bumps, seed, roll, amount)?;
+        ctx.accounts.deposit(amount)
     }
 }
-
-#[derive(Accounts)]
-pub struct Initialize {}
