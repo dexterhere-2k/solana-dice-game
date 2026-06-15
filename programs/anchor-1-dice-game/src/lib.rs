@@ -1,3 +1,6 @@
+pub mod error;
+pub mod state;
+
 use anchor_lang::prelude::*;
 
 declare_id!("GWWbCt4NwKodxf3cBoovo9bjdXNjhMnWifKczX8KbkLJ");
