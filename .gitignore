@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+.yarn/
+
+# Build artifacts
+target/
+dist/
+build/
+
+# Anchor
+.anchor/
+.surfpool/
+
+# Local validator state
+test-ledger/
+
+# OS
+.DS_Store
+*.rs.bk
